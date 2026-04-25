@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Haza Cozy Homes — Short Stay Apartments in Nairobi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   RESET & TOKENS
+═══════════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F9F6F1;
+  --surface:#FFFFFF;
+  --surface2:#F2EDE5;
+  --ink:#1C160E;
+  --ink2:#3D3020;
+  --muted:#8A7A65;
+  --border:#E4DAC8;
+  --gold:#C4922A;
+  --gold-lt:#F0C96B;
+  --gold-bg:#FDF6E3;
+  --green:#2D6A4F;
+  --green-bg:#EAF4EE;
+  --red:#C0392B;
+  --r:14px;
+  --r-sm:8px;
+  --sh:0 4px 24px rgba(28,22,14,.08);
+  --sh-lg:0 16px 60px rgba(28,22,14,.14);
+  --t:.25s ease;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:'Outfit',sans-serif;cursor:pointer}
+
+/* ═══════════════════════════════════════════
+   UTILITY
+═══════════════════════════════════════════ */
+.serif{font-family:'Fraunces',serif}
+.tag{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:20px;font-size:.72rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+.tag-green{background:var(--green-bg);color:var(--green)}
+.tag-gold{background:var(--gold-bg);color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;border-radius:var(--r-sm);font-size:.875rem;font-weight:600;border:none;transition:all var(--t);white-space:nowrap}
+.btn-dark{background:var(--ink);color:#fff}.btn-dark:hover{background:var(--ink2);transform:translateY(-1px);box-shadow:var(--sh)}
+.btn-gold{background:var(--gold);color:#fff}.btn-gold:hover{background:#b07e20;transform:translateY(-1px);box-shadow:0 6px 20px rgba(196,146,42,.35)}
+.btn-wa{background:#25D366;color:#fff}.btn-wa:hover{background:#1db954;transform:translateY(-1px);box-shadow:0 6px 20px rgba(37,211,102,.35)}
+.btn-outline{background:transparent;border:1.5px solid var(--border);color:var(--ink2)}.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+.btn-sm{padding:9px 18px;font-size:.8rem}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ═══════════════════════════════════════════
+   NAV
+═══════════════════════════════════════════ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 5%;
+  transition:all .4s ease;
+}
+nav.solid{
+  background:rgba(249,246,241,.96);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  padding:13px 5%;
+  box-shadow:0 2px 20px rgba(28,22,14,.06);
+}
+.nav-logo{font-family:'Fraunces',serif;font-size:1.35rem;font-weight:400;color:#fff;transition:color .4s}
+.nav-logo span{font-style:italic;color:var(--gold-lt)}
+nav.solid .nav-logo{color:var(--ink)}
+nav.solid .nav-logo span{color:var(--gold)}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{font-size:.83rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.8);transition:color .3s}
+nav.solid .nav-links a{color:var(--muted)}
+.nav-links a:hover,nav.solid .nav-links a:hover{color:var(--gold)}
+.nav-right{display:flex;gap:10px;align-items:center}
+.ham{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:4px}
+.ham span{width:22px;height:2px;background:#fff;display:block;transition:all .3s;border-radius:2px}
+nav.solid .ham span{background:var(--ink)}
+.mob-menu{display:none;position:fixed;inset:0;z-index:490;background:var(--bg);flex-direction:column;align-items:center;justify-content:center;gap:28px}
+.mob-menu.open{display:flex}
+.mob-menu a{font-family:'Fraunces',serif;font-size:2rem;font-weight:300;color:var(--ink2)}
+.mob-menu a:hover{color:var(--gold)}
+.mob-close{position:absolute;top:22px;right:5%;background:none;border:none;font-size:1.4rem;color:var(--muted)}
+
+/* ═══════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════ */
+#hero{
+  height:100svh;min-height:580px;
+  position:relative;display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(170deg,rgba(18,12,4,.6) 0%,rgba(28,22,14,.25) 55%,rgba(196,146,42,.15) 100%),
+    url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1800&q=80') center/cover;
+  transform:scale(1.04);
+  animation:hzoom 12s ease-out forwards;
+}
+@keyframes hzoom{to{transform:scale(1)}}
+.hero-content{
+  position:relative;z-index:2;
+  text-align:center;padding:0 20px;
+  animation:fadeUp .9s ease .2s both;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+.hero-eyebrow{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-lt);margin-bottom:22px;display:flex;align-items:center;justify-content:center;gap:10px}
+.hero-eyebrow::before,.hero-eyebrow::after{content:'';height:1px;width:30px;background:var(--gold-lt);opacity:.6}
+.hero-h1{font-family:'Fraunces',serif;font-size:clamp(2.8rem,7.5vw,6.2rem);font-weight:300;color:#fff;line-height:1.05;margin-bottom:18px}
+.hero-h1 em{font-style:italic;color:var(--gold-lt)}
+.hero-sub{font-size:clamp(.9rem,2vw,1.1rem);color:rgba(255,255,255,.72);font-weight:300;margin-bottom:44px;letter-spacing:.02em}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.hero-scroll{
+  position:absolute;bottom:28px;left:50%;transform:translateX(-50%);
+  color:rgba(255,255,255,.45);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  animation:bob 2.2s ease-in-out infinite;
+}
+@keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(7px)}}
+
+/* ═══════════════════════════════════════════
+   SECTION COMMON
+═══════════════════════════════════════════ */
+section{padding:90px 5%}
+.sec-label{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.sec-label::after{content:'';height:1px;width:36px;background:var(--gold)}
+.sec-title{font-family:'Fraunces',serif;font-size:clamp(1.9rem,4.5vw,3rem);font-weight:300;color:var(--ink);margin-bottom:14px;line-height:1.2}
+.sec-title em{font-style:italic;color:var(--gold)}
+.sec-body{font-size:.95rem;color:var(--muted);font-weight:300;line-height:1.85;max-width:560px}
+.inner{max-width:1140px;margin:0 auto}
+
+/* ═══════════════════════════════════════════
+   LISTINGS
+═══════════════════════════════════════════ */
+#listings{background:var(--bg)}
+.listings-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:50px;flex-wrap:wrap}
+.listings-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:28px}
+
+/* CARD */
+.prop-card{
+  background:var(--surface);border-radius:var(--r);overflow:hidden;
+  box-shadow:var(--sh);transition:all .35s ease;
+  display:flex;flex-direction:column;
+}
+.prop-card:hover{transform:translateY(-7px);box-shadow:var(--sh-lg)}
+.card-gallery{position:relative;height:240px;overflow:hidden;cursor:pointer}
+.card-gallery img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.prop-card:hover .card-gallery img{transform:scale(1.05)}
+.card-gallery-nav{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;
+  padding:0 12px;opacity:0;transition:opacity .3s;
+}
+.prop-card:hover .card-gallery-nav{opacity:1}
+.card-nav-btn{
+  width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.9);border:none;
+  display:flex;align-items:center;justify-content:center;font-size:.95rem;
+  transition:all .2s;box-shadow:0 2px 8px rgba(0,0,0,.15);
+}
+.card-nav-btn:hover{background:#fff;transform:scale(1.1)}
+.card-dots{
+  position:absolute;bottom:10px;left:50%;transform:translateX(-50%);
+  display:flex;gap:5px;
+}
+.card-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55);border:none;transition:all .2s;cursor:pointer}
+.card-dot.active{background:#fff;width:18px;border-radius:3px}
+.card-badge{
+  position:absolute;top:14px;left:14px;
+  background:var(--gold);color:#fff;
+  font-size:.65rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  padding:4px 11px;border-radius:4px;
+}
+.card-wishlist{
+  position:absolute;top:12px;right:12px;
+  background:rgba(255,255,255,.88);border:none;border-radius:50%;
+  width:34px;height:34px;display:flex;align-items:center;justify-content:center;
+  font-size:1rem;transition:all .2s;
+}
+.card-wishlist:hover{background:#fff;transform:scale(1.15)}
+.card-wishlist.liked{color:var(--red)}
+
+.card-body{padding:22px;flex:1;display:flex;flex-direction:column}
+.card-location{font-size:.75rem;color:var(--muted);display:flex;align-items:center;gap:5px;margin-bottom:7px}
+.card-name{font-family:'Fraunces',serif;font-size:1.25rem;font-weight:400;color:var(--ink);margin-bottom:8px;line-height:1.3}
+.card-desc{font-size:.83rem;color:var(--muted);line-height:1.65;margin-bottom:16px;flex:1}
+.card-amenities{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}
+.card-amenity{
+  background:var(--surface2);color:var(--ink2);
+  font-size:.7rem;font-weight:500;padding:4px 10px;border-radius:20px;
+  display:flex;align-items:center;gap:4px;
+}
+.card-footer{display:flex;align-items:center;justify-content:space-between;padding-top:16px;border-top:1px solid var(--border)}
+.card-price{font-family:'Fraunces',serif;font-size:1.4rem;color:var(--ink);font-weight:400;line-height:1}
+.card-price span{font-family:'Outfit',sans-serif;font-size:.75rem;color:var(--muted);font-weight:400;margin-left:3px}
+.card-rating{display:flex;align-items:center;gap:5px;font-size:.82rem}
+.card-stars{color:var(--gold);letter-spacing:-1px}
+.card-rating-count{color:var(--muted)}
+
+/* ═══════════════════════════════════════════
+   PROPERTY MODAL (listing detail)
+═══════════════════════════════════════════ */
+.modal-overlay{
+  display:none;position:fixed;inset:0;z-index:800;
+  background:rgba(15,10,4,.7);backdrop-filter:blur(6px);
+  align-items:flex-start;justify-content:center;
+  padding:20px;overflow-y:auto;
+}
+.modal-overlay.open{display:flex}
+.modal{
+  background:var(--surface);border-radius:20px;
+  max-width:960px;width:100%;margin:auto;
+  box-shadow:var(--sh-lg);overflow:hidden;
+  animation:mslide .35s ease;
+}
+@keyframes mslide{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.modal-close{
+  position:absolute;top:18px;right:18px;z-index:10;
+  background:rgba(255,255,255,.9);border:none;border-radius:50%;
+  width:40px;height:40px;font-size:1.1rem;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:var(--sh);transition:all .2s;
+}
+.modal-close:hover{background:#fff;transform:scale(1.1)}
+
+/* MODAL GALLERY */
+.modal-gal{position:relative;height:380px}
+.modal-gal-main{width:100%;height:100%;object-fit:cover}
+.modal-gal-thumbs{
+  position:absolute;bottom:14px;left:50%;transform:translateX(-50%);
+  display:flex;gap:6px;
+}
+.modal-thumb-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:rgba(255,255,255,.5);border:none;transition:all .2s;cursor:pointer;
+}
+.modal-thumb-dot.active{background:#fff;width:22px;border-radius:4px}
+.modal-gal-prev,.modal-gal-next{
+  position:absolute;top:50%;transform:translateY(-50%);
+  background:rgba(255,255,255,.9);border:none;border-radius:50%;
+  width:40px;height:40px;display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;box-shadow:var(--sh);transition:all .2s;cursor:pointer;
+}
+.modal-gal-prev{left:14px}.modal-gal-next{right:14px}
+.modal-gal-prev:hover,.modal-gal-next:hover{background:#fff;transform:translateY(-50%) scale(1.08)}
+.modal-photo-count{
+  position:absolute;top:14px;right:14px;
+  background:rgba(0,0,0,.55);color:#fff;
+  font-size:.72rem;padding:5px 12px;border-radius:20px;
+  display:flex;align-items:center;gap:5px;
+}
+
+/* MODAL BODY */
+.modal-body{display:grid;grid-template-columns:1fr 300px;gap:0}
+.modal-left{padding:30px 28px;border-right:1px solid var(--border)}
+.modal-right{padding:28px 24px;position:sticky;top:0;height:fit-content}
+.modal-title{font-family:'Fraunces',serif;font-size:1.7rem;font-weight:400;color:var(--ink);margin-bottom:6px}
+.modal-loc{display:flex;align-items:center;gap:6px;font-size:.83rem;color:var(--muted);margin-bottom:16px}
+.modal-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.modal-desc{font-size:.92rem;color:var(--ink2);line-height:1.85;font-weight:300;margin-bottom:28px}
+.modal-sec-title{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.modal-amenities{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:28px}
+.modal-amenity{display:flex;align-items:center;gap:10px;font-size:.87rem;color:var(--ink2)}
+.modal-amenity-icon{font-size:1.1rem;width:28px;text-align:center}
+
+/* BOOKING FORM */
+.book-price-head{
+  background:var(--ink);border-radius:var(--r-sm);padding:18px;
+  display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:18px;
+}
+.book-price-val{font-family:'Fraunces',serif;font-size:1.9rem;font-weight:400;color:var(--gold-lt);line-height:1}
+.book-price-val span{font-family:'Outfit',sans-serif;font-size:.78rem;color:rgba(255,255,255,.5);font-weight:400;margin-left:4px}
+.book-avail{font-size:.72rem;color:rgba(255,255,255,.55);display:flex;align-items:center;gap:5px}
+.avail-dot{width:7px;height:7px;border-radius:50%;background:#25D366}
+.bf-label{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;display:block;margin-bottom:6px}
+.bf-input,.bf-select,.bf-textarea{
+  width:100%;padding:10px 13px;border-radius:var(--r-sm);
+  border:1.5px solid var(--border);background:var(--bg);
+  font-family:'Outfit',sans-serif;font-size:.87rem;color:var(--ink);
+  outline:none;transition:border-color var(--t);
+}
+.bf-input:focus,.bf-select:focus,.bf-textarea:focus{border-color:var(--gold)}
+.bf-textarea{resize:vertical;min-height:70px}
+.bf-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bf-group{margin-bottom:13px}
+.nights-badge{
+  background:var(--gold-bg);border:1px solid rgba(196,146,42,.2);
+  border-radius:var(--r-sm);padding:10px 14px;
+  display:none;justify-content:space-between;align-items:center;
+  margin-bottom:13px;
+}
+.nights-badge.show{display:flex}
+.nights-badge .nl{font-size:.78rem;color:var(--muted)}
+.nights-badge .nv{font-size:.95rem;font-weight:700;color:var(--ink)}
+.book-wa-btn{
+  width:100%;padding:13px;border-radius:var(--r-sm);
+  background:#25D366;color:#fff;border:none;
+  font-size:.87rem;font-weight:600;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:all var(--t);margin-bottom:8px;
+}
+.book-wa-btn:hover{background:#1db954;transform:translateY(-1px);box-shadow:0 6px 20px rgba(37,211,102,.3)}
+.book-call-btn{
+  width:100%;padding:11px;border-radius:var(--r-sm);
+  background:var(--bg);color:var(--ink2);
+  border:1.5px solid var(--border);
+  font-size:.83rem;font-weight:500;
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  transition:all var(--t);text-decoration:none;
+}
+.book-call-btn:hover{border-color:var(--gold);color:var(--gold)}
+.book-note{font-size:.68rem;color:var(--muted);text-align:center;margin-top:8px}
+
+/* REVIEWS */
+.reviews-section{margin-top:28px;padding-top:24px;border-top:1px solid var(--border)}
+.reviews-summary{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+.avg-score{font-family:'Fraunces',serif;font-size:3rem;font-weight:300;color:var(--ink);line-height:1}
+.avg-stars{font-size:1.1rem;color:var(--gold);letter-spacing:1px}
+.avg-count{font-size:.78rem;color:var(--muted);margin-top:3px}
+.review-list{display:flex;flex-direction:column;gap:18px;max-height:300px;overflow-y:auto;padding-right:4px;margin-bottom:22px}
+.review-list::-webkit-scrollbar{width:4px}
+.review-list::-webkit-scrollbar-track{background:var(--surface2);border-radius:2px}
+.review-list::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+.review-item{background:var(--bg);border-radius:var(--r-sm);padding:14px 16px}
+.review-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.review-name{font-weight:600;font-size:.85rem;color:var(--ink)}
+.review-stars{color:var(--gold);font-size:.85rem;letter-spacing:.5px}
+.review-date{font-size:.72rem;color:var(--muted)}
+.review-text{font-size:.83rem;color:var(--ink2);line-height:1.6}
+
+/* ADD REVIEW FORM */
+.add-review{background:var(--surface2);border-radius:var(--r-sm);padding:18px}
+.add-review h4{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:14px}
+.star-picker{display:flex;gap:6px;margin-bottom:12px}
+.star-pick{font-size:1.6rem;color:var(--border);background:none;border:none;cursor:pointer;transition:all .15s;line-height:1;padding:0}
+.star-pick.active,.star-pick:hover~.star-pick{color:var(--gold)}
+.star-pick:hover{color:var(--gold);transform:scale(1.2)}
+.ar-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.ar-submit{
+  width:100%;padding:11px;border-radius:var(--r-sm);
+  background:var(--ink);color:#fff;border:none;
+  font-size:.83rem;font-weight:600;
+  transition:all var(--t);
+}
+.ar-submit:hover{background:var(--ink2);transform:translateY(-1px)}
+
+/* ═══════════════════════════════════════════
+   ABOUT STRIP
+═══════════════════════════════════════════ */
+#about{background:var(--ink);color:#fff;padding:80px 5%}
+.about-inner{max-width:1140px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about-left .sec-title{color:#fff}
+.about-left .sec-title em{color:var(--gold-lt)}
+.about-left .sec-label{color:var(--gold-lt)}
+.about-left .sec-label::after{background:var(--gold-lt)}
+.about-left p{font-size:.93rem;color:rgba(255,255,255,.6);font-weight:300;line-height:1.85;margin-bottom:24px}
+.about-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px}
+.stat{text-align:center;padding:20px;border:1px solid rgba(255,255,255,.08);border-radius:var(--r-sm)}
+.stat-n{font-family:'Fraunces',serif;font-size:2.2rem;font-weight:300;color:var(--gold-lt);line-height:1}
+.stat-l{font-size:.72rem;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.08em;margin-top:5px}
+.about-img{border-radius:var(--r);overflow:hidden;height:420px}
+.about-img img{width:100%;height:100%;object-fit:cover}
+
+/* ═══════════════════════════════════════════
+   WHY US
+═══════════════════════════════════════════ */
+#why{background:var(--surface2)}
+.why-inner{max-width:1140px;margin:0 auto}
+.why-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:24px;margin-top:50px}
+.why-card{background:var(--surface);padding:28px 24px;border-radius:var(--r);box-shadow:var(--sh);transition:all .3s}
+.why-card:hover{transform:translateY(-5px);box-shadow:var(--sh-lg)}
+.why-icon{font-size:2rem;margin-bottom:14px}
+.why-title{font-weight:600;color:var(--ink);margin-bottom:6px;font-size:.93rem}
+.why-desc{font-size:.82rem;color:var(--muted);line-height:1.65}
+
+/* ═══════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════ */
+footer{background:#120D07;color:#fff;padding:60px 5% 28px}
+.footer-inner{max-width:1140px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:60px;margin-bottom:48px}
+.footer-brand .logo{font-family:'Fraunces',serif;font-size:1.5rem;font-weight:300;color:var(--gold-lt);display:block;margin-bottom:12px}
+.footer-brand .logo em{font-style:italic}
+.footer-brand p{font-size:.82rem;color:rgba(255,255,255,.38);line-height:1.8;max-width:240px}
+.footer-col h4{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;font-weight:600}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer-col ul a{font-size:.85rem;color:rgba(255,255,255,.4);transition:color .3s}
+.footer-col ul a:hover{color:var(--gold-lt)}
+.footer-bottom{max-width:1140px;margin:0 auto;border-top:1px solid rgba(255,255,255,.07);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.footer-bottom p{font-size:.75rem;color:rgba(255,255,255,.25)}
+.footer-socials{display:flex;gap:12px}
+.footer-socials a{width:34px;height:34px;border:1px solid rgba(255,255,255,.12);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.85rem;color:rgba(255,255,255,.35);transition:all .3s}
+.footer-socials a:hover{border-color:var(--gold);color:var(--gold)}
+
+/* FLOAT WA */
+.float-wa{
+  position:fixed;bottom:22px;right:22px;z-index:300;
+  background:#25D366;width:54px;height:54px;border-radius:50%;
+  display:none;align-items:center;justify-content:center;
+  box-shadow:0 6px 24px rgba(37,211,102,.45);
+  transition:transform .2s;
+}
+.float-wa:hover{transform:scale(1.1)}
+
+/* ═══════════════════════════════════════════
+   TOAST
+═══════════════════════════════════════════ */
+.toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(60px);
+  z-index:900;background:var(--ink);color:#fff;
+  padding:14px 24px;border-radius:var(--r-sm);
+  font-size:.85rem;display:flex;align-items:center;gap:10px;
+  box-shadow:var(--sh-lg);opacity:0;
+  transition:all .4s cubic-bezier(.34,1.56,.64,1);
+  white-space:nowrap;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════ */
+@media(max-width:880px){
+  .modal-body{grid-template-columns:1fr}
+  .modal-right{border-top:1px solid var(--border);padding:24px 28px}
+  .modal-left{border-right:none}
+  .about-inner{grid-template-columns:1fr;gap:40px}
+  .about-img{height:280px}
+  .footer-inner{grid-template-columns:1fr 1fr}
+  .footer-brand{grid-column:span 2}
+  .nav-links{display:none}
+  .ham{display:flex}
+  .nav-right .btn{display:none}
+}
+@media(max-width:600px){
+  nav{padding:14px 4%}
+  section{padding:68px 4%}
+  .modal-gal{height:240px}
+  .modal-left,.modal-right{padding:20px 18px}
+  .bf-row{grid-template-columns:1fr}
+  .ar-row{grid-template-columns:1fr}
+  .about-stats{grid-template-columns:1fr 1fr}
+  .footer-inner{grid-template-columns:1fr}
+  .footer-brand{grid-column:1}
+  .float-wa{display:flex}
+  .modal-amenities{grid-template-columns:1fr}
+  .listings-head{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:380px){
+  .hero-btns{flex-direction:column;align-items:center}
+  .modal{border-radius:14px}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════ NAV ══════════ -->
+<nav id="nav">
+  <a class="nav-logo" href="#">Haza <span>Cozy</span> Homes</a>
+  <ul class="nav-links">
+    <li><a href="#listings">Listings</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="https://wa.me/254799955033" target="_blank" class="btn btn-wa btn-sm">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      WhatsApp
+    </a>
+  </div>
+  <button class="ham" onclick="openMob()"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mob-menu" id="mobMenu">
+  <button class="mob-close" onclick="closeMob()">✕</button>
+  <a href="#listings" onclick="closeMob()">Listings</a>
+  <a href="#about" onclick="closeMob()">About</a>
+  <a href="#why" onclick="closeMob()">Why Us</a>
+  <a href="#contact" onclick="closeMob()">Contact</a>
+  <a href="https://wa.me/254799955033" target="_blank" class="btn btn-wa">WhatsApp Us</a>
+</div>
+
+<!-- ══════════ HERO ══════════ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Nairobi, Kenya</div>
+    <h1 class="hero-h1">Haza <em>Cozy</em> Homes</h1>
+    <p class="hero-sub">Premium short-stay apartments in the heart of Nairobi</p>
+    <div class="hero-btns">
+      <a href="#listings" class="btn btn-gold">Browse Listings</a>
+      <a href="https://wa.me/254799955033" target="_blank" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,.5)">Chat on WhatsApp</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    Scroll
+  </div>
+</section>
+
+<!-- ══════════ LISTINGS ══════════ -->
+<section id="listings">
+  <div class="inner">
+    <div class="listings-head">
+      <div>
+        <div class="sec-label reveal">Our Properties</div>
+        <h2 class="sec-title reveal">Find Your <em>Perfect Stay</em></h2>
+      </div>
+      <p class="sec-body reveal" style="max-width:360px;margin:0">Hand-picked apartments across Nairobi — cozy, clean, and ready for you.</p>
+    </div>
+    <div class="listings-grid" id="listingsGrid">
+      <!-- Cards injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ ABOUT ══════════ -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-left reveal">
+      <div class="sec-label">Who We Are</div>
+      <h2 class="sec-title">More Than a <em>Room</em></h2>
+      <p>At Haza Cozy Homes we curate short-stay apartments that feel genuinely lived in — warm, well-equipped, and in great locations across Nairobi.</p>
+      <p>We handle every detail so your arrival is seamless, whether you're in town for a week of meetings or a relaxed weekend escape.</p>
+      <a href="https://wa.me/254799955033" target="_blank" class="btn btn-wa" style="margin-top:8px">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Get in Touch
+      </a>
+      <div class="about-stats">
+        <div class="stat"><div class="stat-n" id="listingCount">2</div><div class="stat-l">Listings</div></div>
+        <div class="stat"><div class="stat-n">100%</div><div class="stat-l">Guest Sat.</div></div>
+        <div class="stat"><div class="stat-n">24/7</div><div class="stat-l">Support</div></div>
+      </div>
+    </div>
+    <div class="about-img reveal">
+      <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&q=80" alt="Cozy interior">
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ WHY ══════════ -->
+<section id="why">
+  <div class="why-inner">
+    <div style="text-align:center;max-width:520px;margin:0 auto">
+      <div class="sec-label reveal" style="justify-content:center">Why Choose Us</div>
+      <h2 class="sec-title reveal">We Take <em>Care</em> of Everything</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal"><div class="why-icon">✨</div><div class="why-title">Spotless on Arrival</div><div class="why-desc">Deep-cleaned before every check-in. Freshly laundered linen included.</div></div>
+      <div class="why-card reveal"><div class="why-icon">📍</div><div class="why-title">Prime Locations</div><div class="why-desc">All units are in well-connected, safe Nairobi neighbourhoods.</div></div>
+      <div class="why-card reveal"><div class="why-icon">💰</div><div class="why-title">Transparent Pricing</div><div class="why-desc">What you see is what you pay. No hidden fees or surprises.</div></div>
+      <div class="why-card reveal"><div class="why-icon">🛎️</div><div class="why-title">24/7 Support</div><div class="why-desc">We're always a WhatsApp message away for anything you need.</div></div>
+      <div class="why-card reveal"><div class="why-icon">🏠</div><div class="why-title">Fully Equipped</div><div class="why-desc">Kitchen, WiFi, TV — everything you'd want in your own home.</div></div>
+      <div class="why-card reveal"><div class="why-icon">🔐</div><div class="why-title">Safe & Secure</div><div class="why-desc">Gated properties with secure access for total peace of mind.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer id="contact">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="logo">Haza <em>Cozy</em> Homes</span>
+      <p>Premium short-stay apartments across Nairobi, Kenya. Always cozy, always clean.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="#listings">Listings</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#why">Why Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+254799955033">+254 799 955 033</a></li>
+        <li><a href="https://wa.me/254799955033" target="_blank">WhatsApp</a></li>
+        <li><a href="#">Nairobi, Kenya</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Haza Cozy Homes. All rights reserved.</p>
+    <div class="footer-socials">
+      <a href="#" title="Instagram">📷</a>
+      <a href="https://wa.me/254799955033" target="_blank" title="WhatsApp">💬</a>
+      <a href="#" title="Facebook">📘</a>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOAT WA -->
+<a href="https://wa.me/254799955033" target="_blank" class="float-wa" title="Chat on WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<!-- PROPERTY MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-gal" id="modalGal">
+      <img class="modal-gal-main" id="modalGalImg" src="" alt="">
+      <div class="modal-photo-count" id="modalPhotoCount"></div>
+      <button class="modal-gal-prev" onclick="mgPrev()">‹</button>
+      <button class="modal-gal-next" onclick="mgNext()">›</button>
+      <div class="modal-gal-thumbs" id="modalGalDots"></div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-left">
+        <h2 class="modal-title" id="mTitle"></h2>
+        <div class="modal-loc" id="mLoc">
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span id="mLocText"></span>
+        </div>
+        <div class="modal-tags" id="mTags"></div>
+        <p class="modal-desc" id="mDesc"></p>
+        <div class="modal-sec-title">What's Included</div>
+        <div class="modal-amenities" id="mAmenities"></div>
+
+        <!-- REVIEWS -->
+        <div class="reviews-section">
+          <div class="modal-sec-title">Guest Reviews</div>
+          <div class="reviews-summary">
+            <div class="avg-score" id="avgScore">—</div>
+            <div>
+              <div class="avg-stars" id="avgStars"></div>
+              <div class="avg-count" id="avgCount">No reviews yet</div>
+            </div>
+          </div>
+          <div class="review-list" id="reviewList"></div>
+
+          <!-- ADD REVIEW -->
+          <div class="add-review">
+            <h4>Leave a Review</h4>
+            <div class="star-picker" id="starPicker">
+              <button class="star-pick" data-v="1" onclick="setStars(1)">★</button>
+              <button class="star-pick" data-v="2" onclick="setStars(2)">★</button>
+              <button class="star-pick" data-v="3" onclick="setStars(3)">★</button>
+              <button class="star-pick" data-v="4" onclick="setStars(4)">★</button>
+              <button class="star-pick" data-v="5" onclick="setStars(5)">★</button>
+            </div>
+            <div class="ar-row">
+              <div><label class="bf-label">Your Name</label><input class="bf-input" id="rName" placeholder="Jane Mwangi"></div>
+              <div><label class="bf-label">Month of Stay</label><input class="bf-input" id="rDate" placeholder="e.g. Jan 2025"></div>
+            </div>
+            <div style="margin-bottom:10px"><label class="bf-label">Your Review</label><textarea class="bf-textarea" id="rText" placeholder="Tell future guests what you loved..."></textarea></div>
+            <button class="ar-submit" onclick="submitReview()">Submit Review</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOOKING PANEL -->
+      <div class="modal-right">
+        <div class="book-price-head">
+          <div><div class="book-price-val" id="bPrice"></div></div>
+          <div class="book-avail"><span class="avail-dot"></span>Available</div>
+        </div>
+
+        <div class="bf-group">
+          <label class="bf-label">Your Name</label>
+          <input class="bf-input" id="bName" placeholder="Jane Wanjiku">
+        </div>
+        <div class="bf-group">
+          <label class="bf-label">Phone / WhatsApp</label>
+          <input class="bf-input" id="bPhone" placeholder="+254 7XX XXX XXX" type="tel">
+        </div>
+        <div class="bf-group">
+          <label class="bf-label">Dates</label>
+          <div class="bf-row">
+            <div><label class="bf-label" style="font-size:.62rem">Check-in</label><input class="bf-input" type="date" id="bIn"></div>
+            <div><label class="bf-label" style="font-size:.62rem">Check-out</label><input class="bf-input" type="date" id="bOut"></div>
+          </div>
+        </div>
+        <div class="nights-badge" id="nightsBadge">
+          <div><div class="nl" id="nightsLabel"></div></div>
+          <div class="nv" id="nightsTotal"></div>
+        </div>
+        <div class="bf-group">
+          <label class="bf-label">Guests</label>
+          <select class="bf-select" id="bGuests">
+            <option>1 guest</option><option>2 guests</option>
+            <option>3 guests</option><option>4 guests</option>
+          </select>
+        </div>
+        <div class="bf-group">
+          <label class="bf-label">Special Requests</label>
+          <textarea class="bf-textarea" id="bMsg" placeholder="Early check-in, specific needs, questions..."></textarea>
+        </div>
+        <button class="book-wa-btn" onclick="bookWA()">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          Book via WhatsApp
+        </button>
+        <a href="tel:+254799955033" class="book-call-btn">📞 +254 799 955 033</a>
+        <p class="book-note">No payment needed to enquire — we confirm directly</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- ════════════════════════════════════════
+  ██████╗  █████╗ ████████╗ █████╗
+  ██╔══██╗██╔══██╗╚══██╔══╝██╔══██╗
+  ██║  ██║███████║   ██║   ███████║
+  ██║  ██║██╔══██║   ██║   ██╔══██║
+  ██████╔╝██║  ██║   ██║   ██║  ██║
+  ╚═════╝ ╚═╝  ╚═╝   ╚═╝   ╚═╝  ╚═╝
+
+  ════════════════════════════════════════
+  HOW TO ADD A NEW BnB LISTING
+  ════════════════════════════════════════
+
+  1. Copy one of the property objects below
+  2. Paste it inside the PROPERTIES array
+  3. Fill in the details
+  4. Save and refresh — it appears automatically!
+
+  IMAGES:
+  - photos: add as many image URLs as you want
+  - First photo = hero/main card image
+  - Later you can use local files: "./images/photo1.jpg"
+
+  AMENITIES:
+  - Each amenity: { icon: "emoji", label: "Name" }
+
+  REVIEWS:
+  - Pre-seed any reviews in the reviews array
+  - Guests can also add via the form (saved in browser)
+
+  ════════════════════════════════════════ -->
+<script>
+// ══════════════════════════════════════════
+//  ✏️  ADD YOUR BnB LISTINGS HERE
+// ══════════════════════════════════════════
+const PROPERTIES = [
+
+  // ── LISTING 1 ──────────────────────────
+  {
+    id: "ngara-studio",
+    badge: "Popular",
+    name: "Stylish Studio Apartment",
+    location: "Ngara, Nairobi",
+    sublocation: "Near CBD · Ngara",
+    price: 2500,
+    description: "A beautifully furnished studio in the heart of Ngara. Enjoy sweeping city views from a spacious private balcony, cook your own meals in a fully equipped kitchen, and unwind in a clean, cozy space — all minutes from the CBD. The building is secure, lift-equipped, and includes gym access and parking.",
+    amenities: [
+      {icon:"📶", label:"High-Speed WiFi"},
+      {icon:"📺", label:"Smart TV"},
+      {icon:"🏋️", label:"Gym Access"},
+      {icon:"🚗", label:"Parking"},
+      {icon:"🍳", label:"Full Kitchen"},
+      {icon:"🌆", label:"Spacious Balcony"},
+      {icon:"🛗", label:"Lift / Elevator"},
+      {icon:"👕", label:"Iron Box"},
+      {icon:"🔐", label:"Secure Building"},
+      {icon:"🌇", label:"City Views"},
+    ],
+    // ── PHOTOS ──
+    // Replace these URLs with your real photos later.
+    // Format: "./images/ngara-photo1.jpg"  or full URL
+    photos: [
+      "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1200&q=80",
+      "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1200&q=80",
+      "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1200&q=80",
+      "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1200&q=80",
+      "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=1200&q=80",
+    ],
+    // ── PRE-SEEDED REVIEWS (optional, can be empty []) ──
+    reviews: [
+      {name:"Amina K.", stars:5, date:"March 2025", text:"Absolutely loved this place! Super clean, great views, and the location is unbeatable. Will definitely be back."},
+      {name:"David M.", stars:4, date:"Feb 2025", text:"Great value for the price. The kitchen was fully stocked and the WiFi was fast. Check-in was smooth."},
+    ]
+  },
+
+  // ── LISTING 2 ──────────────────────────
+  {
+    id: "south-b-studio",
+    badge: "New",
+    name: "Cozy Studio — South B",
+    location: "South B, Nairobi",
+    sublocation: "South B · Off Mombasa Road",
+    price: 3500,
+    description: "A warm, stylish studio in South B — a peaceful residential area with easy access to the CBD, Mombasa Road, and key Nairobi hubs. The unit is fully furnished and equipped for a comfortable short stay, whether you're here for work or a weekend escape.",
+    amenities: [
+      {icon:"📶", label:"WiFi"},
+      {icon:"📺", label:"Smart TV"},
+      {icon:"🍳", label:"Full Kitchen"},
+      {icon:"🚗", label:"Parking"},
+      {icon:"🔐", label:"Secure Building"},
+      {icon:"🛗", label:"Lift / Elevator"},
+      {icon:"👕", label:"Iron Box"},
+      {icon:"🛁", label:"Hot Shower"},
+    ],
+    // ── PHOTOS ──
+    // Replace these with your South B real photos later.
+    photos: [
+      "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=1200&q=80",
+      "https://images.unsplash.com/photo-1540518614846-7eded433c457?w=1200&q=80",
+      "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=1200&q=80",
+      "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1200&q=80",
+    ],
+    reviews: []
+  },
+
+  // ══════════════════════════════════════
+  //  ADD A NEW LISTING — copy block below,
+  //  uncomment, and fill in your details:
+  // ══════════════════════════════════════
+  /*
+  {
+    id: "your-unique-id",          // e.g. "westlands-1br"
+    badge: "Available",            // card badge text
+    name: "Your Listing Name",
+    location: "Area, Nairobi",
+    sublocation: "Area · Landmark",
+    price: 4000,                   // KSh per night
+    description: "Description of the property...",
+    amenities: [
+      {icon:"📶", label:"WiFi"},
+      {icon:"🍳", label:"Full Kitchen"},
+      // add more...
+    ],
+    photos: [
+      "./images/your-photo1.jpg",  // or Unsplash URL
+      "./images/your-photo2.jpg",
+    ],
+    reviews: []                    // or pre-seed like listing 1
+  },
+  */
+
+];
+// ══════════════════════════════════════════
+//  END OF LISTINGS DATA
+// ══════════════════════════════════════════
+
+
+// ── STATE ──
+let activeProperty = null;
+let mgIndex = 0;
+let cardImgIndexes = {};
+let reviewStars = 0;
+
+// Load saved reviews from localStorage
+function getReviews(id) {
+  const saved = localStorage.getItem('reviews_' + id);
+  const base = PROPERTIES.find(p=>p.id===id)?.reviews || [];
+  return saved ? [...base, ...JSON.parse(saved)] : [...base];
+}
+function saveReview(id, review) {
+  const saved = localStorage.getItem('reviews_' + id);
+  const arr = saved ? JSON.parse(saved) : [];
+  arr.push(review);
+  localStorage.setItem('reviews_' + id, JSON.stringify(arr));
+}
+
+// ── STARS ──
+function starsHTML(n, size=1) {
+  return '★'.repeat(Math.round(n)) + '☆'.repeat(5-Math.round(n));
+}
+function avgRating(reviews) {
+  if(!reviews.length) return null;
+  return (reviews.reduce((a,r)=>a+r.stars,0)/reviews.length).toFixed(1);
+}
+
+// ── BUILD LISTING CARDS ──
+function buildCards() {
+  const grid = document.getElementById('listingsGrid');
+  grid.innerHTML = '';
+  document.getElementById('listingCount').textContent = PROPERTIES.length;
+
+  PROPERTIES.forEach((p, i) => {
+    cardImgIndexes[p.id] = 0;
+    const reviews = getReviews(p.id);
+    const avg = avgRating(reviews);
+    const dotsHTML = p.photos.map((_,j)=>
+      `<button class="card-dot${j===0?' active':''}" onclick="cardDot(event,'${p.id}',${j})"></button>`
+    ).join('');
+
+    const card = document.createElement('div');
+    card.className = 'prop-card reveal';
+    card.style.transitionDelay = (i*0.08)+'s';
+    card.innerHTML = `
+      <div class="card-gallery" onclick="openModal('${p.id}')">
+        <img id="card-img-${p.id}" src="${p.photos[0]}" alt="${p.name}">
+        <div class="card-gallery-nav">
+          <button class="card-nav-btn" onclick="cardNav(event,'${p.id}',-1)">‹</button>
+          <button class="card-nav-btn" onclick="cardNav(event,'${p.id}',1)">›</button>
+        </div>
+        <div class="card-dots" id="card-dots-${p.id}">${dotsHTML}</div>
+        ${p.badge ? `<div class="card-badge">${p.badge}</div>` : ''}
+        <button class="card-wishlist" id="wish-${p.id}" onclick="toggleWish(event,'${p.id}')">♡</button>
+      </div>
+      <div class="card-body">
+        <div class="card-location">
+          <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          ${p.sublocation}
+        </div>
+        <h3 class="card-name">${p.name}</h3>
+        <p class="card-desc">${p.description.substring(0,110)}…</p>
+        <div class="card-amenities">
+          ${p.amenities.slice(0,4).map(a=>`<span class="card-amenity">${a.icon} ${a.label}</span>`).join('')}
+          ${p.amenities.length > 4 ? `<span class="card-amenity">+${p.amenities.length-4} more</span>` : ''}
+        </div>
+        <div class="card-footer">
+          <div class="card-price">KSh ${p.price.toLocaleString()} <span>/ night</span></div>
+          <div class="card-rating">
+            <span class="card-stars">${avg ? '★'.repeat(Math.round(avg)) : '☆☆☆☆☆'}</span>
+            <span class="card-rating-count">${avg ? avg + ` (${reviews.length})` : 'No reviews'}</span>
+          </div>
+        </div>
+      </div>`;
+    grid.appendChild(card);
+  });
+
+  // Re-observe reveals
+  document.querySelectorAll('.reveal:not(.visible)').forEach(el => revObs.observe(el));
+}
+
+// Card image nav
+function cardNav(e, id, dir) {
+  e.stopPropagation();
+  const p = PROPERTIES.find(x=>x.id===id);
+  cardImgIndexes[id] = (cardImgIndexes[id] + dir + p.photos.length) % p.photos.length;
+  document.getElementById('card-img-'+id).src = p.photos[cardImgIndexes[id]];
+  const dots = document.querySelectorAll(`#card-dots-${id} .card-dot`);
+  dots.forEach((d,i)=>d.classList.toggle('active',i===cardImgIndexes[id]));
+}
+function cardDot(e, id, idx) {
+  e.stopPropagation();
+  const p = PROPERTIES.find(x=>x.id===id);
+  cardImgIndexes[id] = idx;
+  document.getElementById('card-img-'+id).src = p.photos[idx];
+  const dots = document.querySelectorAll(`#card-dots-${id} .card-dot`);
+  dots.forEach((d,i)=>d.classList.toggle('active',i===idx));
+}
+function toggleWish(e, id) {
+  e.stopPropagation();
+  const btn = document.getElementById('wish-'+id);
+  btn.classList.toggle('liked');
+  btn.textContent = btn.classList.contains('liked') ? '♥' : '♡';
+}
+
+// ── OPEN MODAL ──
+function openModal(id) {
+  const p = PROPERTIES.find(x=>x.id===id);
+  if(!p) return;
+  activeProperty = p;
+  mgIndex = 0;
+
+  document.getElementById('mTitle').textContent = p.name;
+  document.getElementById('mLocText').textContent = p.location;
+  document.getElementById('bPrice').innerHTML = `KSh ${p.price.toLocaleString()} <span>/ night</span>`;
+
+  // tags
+  document.getElementById('mTags').innerHTML =
+    `<span class="tag tag-green">✓ Available</span>
+     <span class="tag tag-gold">KSh ${p.price.toLocaleString()}/night</span>`;
+
+  document.getElementById('mDesc').textContent = p.description;
+
+  // amenities
+  document.getElementById('mAmenities').innerHTML =
+    p.amenities.map(a=>`<div class="modal-amenity"><span class="modal-amenity-icon">${a.icon}</span>${a.label}</div>`).join('');
+
+  // gallery
+  updateModalGal();
+  buildModalDots();
+
+  // dates
+  const today = new Date().toISOString().split('T')[0];
+  const tmr = new Date(Date.now()+86400000).toISOString().split('T')[0];
+  document.getElementById('bIn').min = today;
+  document.getElementById('bIn').value = today;
+  document.getElementById('bOut').min = tmr;
+  document.getElementById('bOut').value = tmr;
+  calcNights();
+
+  // reset review form
+  reviewStars = 0;
+  document.querySelectorAll('.star-pick').forEach(s=>s.classList.remove('active'));
+  document.getElementById('rName').value = '';
+  document.getElementById('rDate').value = '';
+  document.getElementById('rText').value = '';
+
+  renderReviews();
+
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function closeModalOutside(e) { if(e.target.id==='modalOverlay') closeModal(); }
+
+// ── MODAL GALLERY ──
+function updateModalGal() {
+  document.getElementById('modalGalImg').src = activeProperty.photos[mgIndex];
+  document.getElementById('modalPhotoCount').textContent = `🖼 ${mgIndex+1} / ${activeProperty.photos.length}`;
+  document.querySelectorAll('.modal-thumb-dot').forEach((d,i)=>d.classList.toggle('active',i===mgIndex));
+}
+function buildModalDots() {
+  document.getElementById('modalGalDots').innerHTML =
+    activeProperty.photos.map((_,i)=>
+      `<button class="modal-thumb-dot${i===0?' active':''}" onclick="mgGoto(${i})"></button>`
+    ).join('');
+}
+function mgPrev() { mgIndex=(mgIndex-1+activeProperty.photos.length)%activeProperty.photos.length; updateModalGal(); }
+function mgNext() { mgIndex=(mgIndex+1)%activeProperty.photos.length; updateModalGal(); }
+function mgGoto(i) { mgIndex=i; updateModalGal(); }
+
+// ── DATES / NIGHTS ──
+function calcNights() {
+  const d1 = new Date(document.getElementById('bIn').value);
+  const d2 = new Date(document.getElementById('bOut').value);
+  const n = Math.round((d2-d1)/(864e5));
+  const badge = document.getElementById('nightsBadge');
+  if(n > 0 && activeProperty) {
+    const total = (n * activeProperty.price).toLocaleString();
+    document.getElementById('nightsLabel').textContent = `KSh ${activeProperty.price.toLocaleString()} × ${n} night${n>1?'s':''}`;
+    document.getElementById('nightsTotal').textContent = `KSh ${total}`;
+    badge.classList.add('show');
+  } else { badge.classList.remove('show'); }
+}
+document.getElementById('bIn').addEventListener('change', function() {
+  const next = new Date(this.value); next.setDate(next.getDate()+1);
+  document.getElementById('bOut').min = next.toISOString().split('T')[0];
+  if(new Date(document.getElementById('bOut').value) <= new Date(this.value))
+    document.getElementById('bOut').value = next.toISOString().split('T')[0];
+  calcNights();
+});
+document.getElementById('bOut').addEventListener('change', calcNights);
+
+// ── BOOK VIA WA ──
+function bookWA() {
+  const name = document.getElementById('bName').value.trim();
+  const phone = document.getElementById('bPhone').value.trim();
+  if(!name || !phone) { showToast('⚠️ Please enter your name and phone number.'); return; }
+  const guests = document.getElementById('bGuests').value;
+  const bIn = document.getElementById('bIn').value;
+  const bOut = document.getElementById('bOut').value;
+  const msg = document.getElementById('bMsg').value.trim();
+  const n = Math.round((new Date(bOut)-new Date(bIn))/864e5);
+  const total = n > 0 ? `KSh ${(n*activeProperty.price).toLocaleString()}` : '';
+  const text =
+    `Hello Haza Cozy Homes! 👋\n\nI'd like to book *${activeProperty.name}* (${activeProperty.location})\n\n` +
+    `👤 Name: ${name}\n📞 Phone: ${phone}\n👥 Guests: ${guests}\n📅 Check-in: ${bIn}\n📅 Check-out: ${bOut}` +
+    (n>0?`\n🌙 Nights: ${n} (${total})`:'') +
+    (msg?`\n💬 Message: ${msg}`:'') +
+    `\n\nPlease confirm availability. Thank you!`;
+  window.open('https://wa.me/254799955033?text='+encodeURIComponent(text),'_blank');
+  showToast('✅ Opening WhatsApp — see you there!');
+}
+
+// ── REVIEWS ──
+function setStars(n) {
+  reviewStars = n;
+  document.querySelectorAll('.star-pick').forEach((s,i)=>{
+    s.classList.toggle('active', i < n);
+  });
+}
+function renderReviews() {
+  const reviews = getReviews(activeProperty.id);
+  const list = document.getElementById('reviewList');
+  const avg = avgRating(reviews);
+  document.getElementById('avgScore').textContent = avg || '—';
+  document.getElementById('avgStars').textContent = avg ? '★'.repeat(Math.round(avg))+'☆'.repeat(5-Math.round(avg)) : '';
+  document.getElementById('avgCount').textContent = reviews.length ? `${reviews.length} review${reviews.length>1?'s':''}` : 'No reviews yet';
+
+  if(!reviews.length) {
+    list.innerHTML = `<div style="font-size:.85rem;color:var(--muted);padding:8px 0">Be the first to leave a review!</div>`;
+    return;
+  }
+  list.innerHTML = reviews.slice().reverse().map(r=>`
+    <div class="review-item">
+      <div class="review-head">
+        <span class="review-name">${r.name}</span>
+        <span class="review-stars">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</span>
+      </div>
+      <div class="review-date">${r.date}</div>
+      <div class="review-text" style="margin-top:6px">${r.text}</div>
+    </div>`).join('');
+}
+function submitReview() {
+  const name = document.getElementById('rName').value.trim();
+  const date = document.getElementById('rDate').value.trim();
+  const text = document.getElementById('rText').value.trim();
+  if(!reviewStars) { showToast('⭐ Please select a star rating'); return; }
+  if(!name) { showToast('⚠️ Please enter your name'); return; }
+  if(!text) { showToast('⚠️ Please write a short review'); return; }
+  const review = { name, stars: reviewStars, date: date || 'Recent stay', text };
+  saveReview(activeProperty.id, review);
+  renderReviews();
+  buildCards(); // refresh card ratings
+  // reset
+  reviewStars = 0;
+  document.querySelectorAll('.star-pick').forEach(s=>s.classList.remove('active'));
+  document.getElementById('rName').value='';
+  document.getElementById('rDate').value='';
+  document.getElementById('rText').value='';
+  showToast('🙏 Thank you for your review!');
+}
+
+// ── TOAST ──
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 3500);
+}
+
+// ── NAV SCROLL ──
+window.addEventListener('scroll', ()=> {
+  document.getElementById('nav').classList.toggle('solid', window.scrollY > 50);
+});
+
+// ── MOBILE MENU ──
+function openMob(){ document.getElementById('mobMenu').classList.add('open'); document.body.style.overflow='hidden'; }
+function closeMob(){ document.getElementById('mobMenu').classList.remove('open'); document.body.style.overflow=''; }
+
+// ── KEYBOARD ──
+document.addEventListener('keydown', e=>{
+  if(!document.getElementById('modalOverlay').classList.contains('open')) return;
+  if(e.key==='ArrowLeft') mgPrev();
+  if(e.key==='ArrowRight') mgNext();
+  if(e.key==='Escape') closeModal();
+});
+
+// ── SCROLL REVEAL ──
+const revObs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); revObs.unobserve(e.target); }});
+}, {threshold:.1});
+
+// ── INIT ──
+buildCards();
+document.querySelectorAll('.reveal').forEach(el=>revObs.observe(el));
+</script>
+</body>
+</html>
